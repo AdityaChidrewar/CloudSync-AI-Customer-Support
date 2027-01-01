@@ -14,6 +14,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from langchain_core.messages import HumanMessage
 from pydantic import BaseModel, Field, field_validator
 from pymongo import MongoClient
+import dns.resolver
+
+dns.resolver.get_default_resolver().nameservers = ["8.8.8.8", "1.1.1.1"]
 
 from agent import build_graph, load_kb_texts, retrieve_context
 
